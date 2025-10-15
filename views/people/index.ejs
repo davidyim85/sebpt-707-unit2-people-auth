@@ -1,10 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+         <link rel="stylesheet" href="/styles.css" />
+    </head>
     <body>
             <main>
-                <div>
-                    Our super secret page
-                </div>
+                <a href="/user/logout"><button>Logout</button></a>
+
+
+                <a href="/people/new"><button>create new person</button></a>
+                 
+
+                <% for(person of people) { %>
+                    <a href="/people/<%= person._id %>" >
+                        <h2>
+                            <%= person.name %>
+                        </h2>
+                    </a>
+                <% } %>
             </main>
     </body>
 </html>

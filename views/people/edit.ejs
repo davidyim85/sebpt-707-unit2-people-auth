@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+    <img src="<%=selectedPerson.imageUrl%>" alt="<%=selectedPerson.name %>" width="100" length="100" />
+    <a href="/people"><button> back</button></a>
+
+    <form action="/people/<%=selectedPerson._id%>?_method=PUT" method="POST">
+        <fieldset>
+            <legend> Update a person</legend>
+            <label>
+                Name: <input type="text" name="name" placeholder="enter a name" value="<%=selectedPerson.name%>" />
+            </label>
+            <br>
+            <label>
+                Image Url: <input type="text" name="imageUrl" value="<%=selectedPerson.imageUrl%>" />
+            </label>
+            <br>
+            <label>
+                Title: <input type="text" name="title" value="<%=selectedPerson.title%>" />
+            </label>
+        </fieldset>
+        <input type="submit" value="update person" />
+    </form>
+
+
+
+    <form action="/people/<%=selectedPerson._id%>?_method=DELETE" method="POST">
+        <input type="submit" value="delete person" />
+    </form>
+
+
+
+</html>
